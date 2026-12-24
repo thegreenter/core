@@ -18,22 +18,22 @@ class VoidedDetail
     /**
      * @var string
      */
-    private $tipoDoc;
+    private ?string $tipoDoc = null;
 
     /**
      * @var string
      */
-    private $serie;
+    private ?string $serie = null;
 
     /**
      * @var string
      */
-    private $correlativo;
+    private ?string $correlativo = null;
 
     /**
      * @var string
      */
-    private $desMotivoBaja;
+    private ?string $motivo = null;
 
     /**
      * @return string
@@ -98,19 +98,19 @@ class VoidedDetail
     /**
      * @return string
      */
-    public function getDesMotivoBaja(): ?string
+    public function getMotivo(): ?string
     {
-        return $this->desMotivoBaja;
+        return $this->motivo;
     }
 
     /**
-     * @param string $desMotivoBaja
+     * @param string $motivo
      *
      * @return VoidedDetail
      */
-    public function setDesMotivoBaja(?string $desMotivoBaja): VoidedDetail
+    public function setMotivo(?string $motivo): VoidedDetail
     {
-        $this->desMotivoBaja = $desMotivoBaja;
+        $this->motivo = $motivo;
 
         return $this;
     }

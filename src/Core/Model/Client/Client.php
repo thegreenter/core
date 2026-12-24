@@ -20,17 +20,17 @@ class Client
     /**
      * @var string|null
      */
-    private $tipoDoc;
+    private ?string $tipoDoc = null;
 
     /**
      * @var string|null
      */
-    private $numDoc;
+    private ?string $numDoc = null;
 
     /**
      * @var string|null
      */
-    private $rznSocial;
+    private ?string $razonSocial = null;
 
     /**
      * Nombre comercial (cac:PartyName/cbc:Name).
@@ -39,22 +39,22 @@ class Client
      *
      * @var string|null
      */
-    private $nombreComercial;
+    private ?string $nombreComercial = null;
 
     /**
      * @var Address|null
      */
-    private $address;
+    private ?Address $domicilio = null;
 
     /**
      * @var string|null
      */
-    private $email;
+    private ?string $email = null;
 
     /**
      * @var string|null
      */
-    private $telephone;
+    private ?string $telefono = null;
 
     /**
      * @return string|null
@@ -99,19 +99,19 @@ class Client
     /**
      * @return string|null
      */
-    public function getRznSocial(): ?string
+    public function getRazonSocial(): ?string
     {
-        return $this->rznSocial;
+        return $this->razonSocial;
     }
 
     /**
-     * @param string|null $rznSocial
+     * @param string|null $razonSocial
      *
      * @return Client
      */
-    public function setRznSocial(?string $rznSocial): Client
+    public function setRazonSocial(?string $razonSocial): Client
     {
-        $this->rznSocial = $rznSocial;
+        $this->razonSocial = $razonSocial;
 
         return $this;
     }
@@ -139,19 +139,19 @@ class Client
     /**
      * @return Address|null
      */
-    public function getAddress(): ?Address
+    public function getDomicilio(): ?Address
     {
-        return $this->address;
+        return $this->domicilio;
     }
 
     /**
-     * @param Address|null $address
+     * @param Address|null $domicilio
      *
      * @return Client
      */
-    public function setAddress(?Address $address): Client
+    public function setDomicilio(?Address $domicilio): Client
     {
-        $this->address = $address;
+        $this->domicilio = $domicilio;
 
         return $this;
     }
@@ -179,19 +179,19 @@ class Client
     /**
      * @return string|null
      */
-    public function getTelephone(): ?string
+    public function getTelefono(): ?string
     {
-        return $this->telephone;
+        return $this->telefono;
     }
 
     /**
-     * @param string|null $telephone
+     * @param string|null $telefono
      *
      * @return Client
      */
-    public function setTelephone(?string $telephone): Client
+    public function setTelefono(?string $telefono): Client
     {
-        $this->telephone = $telephone;
+        $this->telefono = $telefono;
 
         return $this;
     }

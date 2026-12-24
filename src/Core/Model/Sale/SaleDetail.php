@@ -20,137 +20,132 @@ class SaleDetail
      *
      * @var string
      */
-    private $unidad;
+    private ?string $unidad = null;
     /**
      * Cantidad de unidades por ítem.
      *
      * @var float
      */
-    private $cantidad;
+    private ?float $cantidad = null;
 
     /**
      * @var string
      */
-    private $codProducto;
+    private ?string $codigo = null;
 
     /**
      * Codigo de Producto - SUNAT.
      *
      * @var string
      */
-    private $codProdSunat;
+    private ?string $codSunat = null;
 
     /**
      * Código de producto GS1.
      *
      * @var string
      */
-    private $codProdGS1;
+    private ?string $gtin = null;
 
     /**
      * Descripcion del Producto.
      *
      * @var string
      */
-    private $descripcion;
+    private ?string $descripcion = null;
 
     /**
      * Monto del valor unitario (PrecioUnitario SIN IGV).
      *
      * @var float
      */
-    private $mtoValorUnitario;
+    private ?float $valorUnitario = null;
 
     /**
      * @var Charge[]
      */
-    private $cargos;
+    private ?array $cargos = null;
     /**
      * @var Charge[]
      */
-    private $descuentos;
+    private ?array $descuentos = null;
     /**
      * @var float
      */
-    private $descuento;
+    private ?float $baseIgv = null;
 
     /**
      * @var float
      */
-    private $mtoBaseIgv;
+    private ?float $porcentajeIgv = null;
 
     /**
      * @var float
      */
-    private $porcentajeIgv;
-
-    /**
-     * @var float
-     */
-    private $igv;
+    private ?float $igv = null;
 
     /**
      * @var string
      */
-    private $tipAfeIgv;
+    private ?string $afectacionIgv = null;
 
     /**
      * @var float
      */
-    private $mtoBaseIsc;
+    private ?float $baseIsc = null;
 
     /**
      * @var float
      */
-    private $porcentajeIsc;
+    private ?float $porcentajeIsc = null;
     /**
      * @var float
      */
-    private $isc;
+    private ?float $isc = null;
 
     /**
      * @var string
      */
-    private $tipSisIsc;
+    private ?string $sistemaIsc = null;
 
     /**
      * @var float
      */
-    private $mtoBaseOth;
+    private ?float $baseOtros = null;
     /**
      * @var float
      */
-    private $porcentajeOth;
+    private ?float $porcentajeOtros = null;
     /**
      * @var float
      */
-    private $otroTributo;
+    private ?float $otrosTributos = null;
     /**
      * @var float
      */
-    private $icbper;
+    private ?float $icbper = null;
     /**
      * @var float
      */
-    private $factorIcbper = 0.50;
+    private ?float $factorIcbper = 0.50;
     /**
      * @var float
      */
-    private $totalImpuestos;
+    private ?float $totalImpuestos = null;
 
     /**
      * Precio de venta unitario por item.
      *
      * @var float
      */
-    private $mtoPrecioUnitario;
+    private ?float $precioUnitario = null;
 
     /**
      * Valor de venta por ítem. (Total).
      *
      * @var float
      */
-    private $mtoValorVenta;
+    private ?float $valorVenta = null;
 
     /**
      * Valor referencial unitario por ítem en
@@ -158,19 +153,19 @@ class SaleDetail
      *
      * @var float
      */
-    private $mtoValorGratuito;
+    private ?float $valorGratuito = null;
 
     /**
      * @var DetailAttribute[]
      */
-    private $atributos;
+    private ?array $atributos = null;
 
     /**
      * Detracción del servicio de transporte de carga (tipo de operación 1004).
      *
      * @var TransporteCarga|null
      */
-    private $transporteCarga;
+    private ?TransporteCarga $transporteCarga = null;
 
     /**
      * @return string
@@ -215,19 +210,19 @@ class SaleDetail
     /**
      * @return string
      */
-    public function getCodProducto(): ?string
+    public function getCodigo(): ?string
     {
-        return $this->codProducto;
+        return $this->codigo;
     }
 
     /**
-     * @param string $codProducto
+     * @param string $codigo
      *
      * @return SaleDetail
      */
-    public function setCodProducto(?string $codProducto): SaleDetail
+    public function setCodigo(?string $codigo): SaleDetail
     {
-        $this->codProducto = $codProducto;
+        $this->codigo = $codigo;
 
         return $this;
     }
@@ -235,19 +230,19 @@ class SaleDetail
     /**
      * @return string
      */
-    public function getCodProdSunat(): ?string
+    public function getCodSunat(): ?string
     {
-        return $this->codProdSunat;
+        return $this->codSunat;
     }
 
     /**
-     * @param string $codProdSunat
+     * @param string $codSunat
      *
      * @return SaleDetail
      */
-    public function setCodProdSunat(?string $codProdSunat): SaleDetail
+    public function setCodSunat(?string $codSunat): SaleDetail
     {
-        $this->codProdSunat = $codProdSunat;
+        $this->codSunat = $codSunat;
 
         return $this;
     }
@@ -255,19 +250,19 @@ class SaleDetail
     /**
      * @return string
      */
-    public function getCodProdGS1(): ?string
+    public function getGtin(): ?string
     {
-        return $this->codProdGS1;
+        return $this->gtin;
     }
 
     /**
-     * @param string $codProdGS1
+     * @param string $gtin
      *
      * @return SaleDetail
      */
-    public function setCodProdGS1(?string $codProdGS1): SaleDetail
+    public function setGtin(?string $gtin): SaleDetail
     {
-        $this->codProdGS1 = $codProdGS1;
+        $this->gtin = $gtin;
 
         return $this;
     }
@@ -295,19 +290,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getMtoValorUnitario(): ?float
+    public function getValorUnitario(): ?float
     {
-        return $this->mtoValorUnitario;
+        return $this->valorUnitario;
     }
 
     /**
-     * @param float $mtoValorUnitario
+     * @param float $valorUnitario
      *
      * @return SaleDetail
      */
-    public function setMtoValorUnitario(?float $mtoValorUnitario): SaleDetail
+    public function setValorUnitario(?float $valorUnitario): SaleDetail
     {
-        $this->mtoValorUnitario = $mtoValorUnitario;
+        $this->valorUnitario = $valorUnitario;
 
         return $this;
     }
@@ -355,39 +350,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getDescuento(): ?float
+    public function getBaseIgv(): ?float
     {
-        return $this->descuento;
+        return $this->baseIgv;
     }
 
     /**
-     * @param float $descuento
+     * @param float $baseIgv
      *
      * @return SaleDetail
      */
-    public function setDescuento(?float $descuento): SaleDetail
+    public function setBaseIgv(?float $baseIgv): SaleDetail
     {
-        $this->descuento = $descuento;
-
-        return $this;
-    }
-
-    /**
-     * @return float
-     */
-    public function getMtoBaseIgv(): ?float
-    {
-        return $this->mtoBaseIgv;
-    }
-
-    /**
-     * @param float $mtoBaseIgv
-     *
-     * @return SaleDetail
-     */
-    public function setMtoBaseIgv(?float $mtoBaseIgv): SaleDetail
-    {
-        $this->mtoBaseIgv = $mtoBaseIgv;
+        $this->baseIgv = $baseIgv;
 
         return $this;
     }
@@ -435,19 +410,19 @@ class SaleDetail
     /**
      * @return string
      */
-    public function getTipAfeIgv(): ?string
+    public function getAfectacionIgv(): ?string
     {
-        return $this->tipAfeIgv;
+        return $this->afectacionIgv;
     }
 
     /**
-     * @param string $tipAfeIgv
+     * @param string $afectacionIgv
      *
      * @return SaleDetail
      */
-    public function setTipAfeIgv(?string $tipAfeIgv): SaleDetail
+    public function setAfectacionIgv(?string $afectacionIgv): SaleDetail
     {
-        $this->tipAfeIgv = $tipAfeIgv;
+        $this->afectacionIgv = $afectacionIgv;
 
         return $this;
     }
@@ -455,19 +430,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getMtoBaseIsc(): ?float
+    public function getBaseIsc(): ?float
     {
-        return $this->mtoBaseIsc;
+        return $this->baseIsc;
     }
 
     /**
-     * @param float $mtoBaseIsc
+     * @param float $baseIsc
      *
      * @return SaleDetail
      */
-    public function setMtoBaseIsc(?float $mtoBaseIsc): SaleDetail
+    public function setBaseIsc(?float $baseIsc): SaleDetail
     {
-        $this->mtoBaseIsc = $mtoBaseIsc;
+        $this->baseIsc = $baseIsc;
 
         return $this;
     }
@@ -515,19 +490,19 @@ class SaleDetail
     /**
      * @return string
      */
-    public function getTipSisIsc(): ?string
+    public function getSistemaIsc(): ?string
     {
-        return $this->tipSisIsc;
+        return $this->sistemaIsc;
     }
 
     /**
-     * @param string $tipSisIsc
+     * @param string $sistemaIsc
      *
      * @return SaleDetail
      */
-    public function setTipSisIsc(?string $tipSisIsc): SaleDetail
+    public function setSistemaIsc(?string $sistemaIsc): SaleDetail
     {
-        $this->tipSisIsc = $tipSisIsc;
+        $this->sistemaIsc = $sistemaIsc;
 
         return $this;
     }
@@ -535,19 +510,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getMtoBaseOth(): ?float
+    public function getBaseOtros(): ?float
     {
-        return $this->mtoBaseOth;
+        return $this->baseOtros;
     }
 
     /**
-     * @param float $mtoBaseOth
+     * @param float $baseOtros
      *
      * @return SaleDetail
      */
-    public function setMtoBaseOth(?float $mtoBaseOth): SaleDetail
+    public function setBaseOtros(?float $baseOtros): SaleDetail
     {
-        $this->mtoBaseOth = $mtoBaseOth;
+        $this->baseOtros = $baseOtros;
 
         return $this;
     }
@@ -555,19 +530,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getPorcentajeOth(): ?float
+    public function getPorcentajeOtros(): ?float
     {
-        return $this->porcentajeOth;
+        return $this->porcentajeOtros;
     }
 
     /**
-     * @param float $porcentajeOth
+     * @param float $porcentajeOtros
      *
      * @return SaleDetail
      */
-    public function setPorcentajeOth(?float $porcentajeOth): SaleDetail
+    public function setPorcentajeOtros(?float $porcentajeOtros): SaleDetail
     {
-        $this->porcentajeOth = $porcentajeOth;
+        $this->porcentajeOtros = $porcentajeOtros;
 
         return $this;
     }
@@ -575,19 +550,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getOtroTributo(): ?float
+    public function getOtrosTributos(): ?float
     {
-        return $this->otroTributo;
+        return $this->otrosTributos;
     }
 
     /**
-     * @param float $otroTributo
+     * @param float $otrosTributos
      *
      * @return SaleDetail
      */
-    public function setOtroTributo(?float $otroTributo): SaleDetail
+    public function setOtrosTributos(?float $otrosTributos): SaleDetail
     {
-        $this->otroTributo = $otroTributo;
+        $this->otrosTributos = $otrosTributos;
 
         return $this;
     }
@@ -655,19 +630,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getMtoPrecioUnitario(): ?float
+    public function getPrecioUnitario(): ?float
     {
-        return $this->mtoPrecioUnitario;
+        return $this->precioUnitario;
     }
 
     /**
-     * @param float $mtoPrecioUnitario
+     * @param float $precioUnitario
      *
      * @return SaleDetail
      */
-    public function setMtoPrecioUnitario(?float $mtoPrecioUnitario): SaleDetail
+    public function setPrecioUnitario(?float $precioUnitario): SaleDetail
     {
-        $this->mtoPrecioUnitario = $mtoPrecioUnitario;
+        $this->precioUnitario = $precioUnitario;
 
         return $this;
     }
@@ -675,19 +650,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getMtoValorVenta(): ?float
+    public function getValorVenta(): ?float
     {
-        return $this->mtoValorVenta;
+        return $this->valorVenta;
     }
 
     /**
-     * @param float $mtoValorVenta
+     * @param float $valorVenta
      *
      * @return SaleDetail
      */
-    public function setMtoValorVenta(?float $mtoValorVenta): SaleDetail
+    public function setValorVenta(?float $valorVenta): SaleDetail
     {
-        $this->mtoValorVenta = $mtoValorVenta;
+        $this->valorVenta = $valorVenta;
 
         return $this;
     }
@@ -695,19 +670,19 @@ class SaleDetail
     /**
      * @return float
      */
-    public function getMtoValorGratuito(): ?float
+    public function getValorGratuito(): ?float
     {
-        return $this->mtoValorGratuito;
+        return $this->valorGratuito;
     }
 
     /**
-     * @param float $mtoValorGratuito
+     * @param float $valorGratuito
      *
      * @return SaleDetail
      */
-    public function setMtoValorGratuito(?float $mtoValorGratuito): SaleDetail
+    public function setValorGratuito(?float $valorGratuito): SaleDetail
     {
-        $this->mtoValorGratuito = $mtoValorGratuito;
+        $this->valorGratuito = $valorGratuito;
 
         return $this;
     }

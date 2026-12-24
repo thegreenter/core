@@ -10,7 +10,7 @@ declare(strict_types=1);
 
 namespace Greenter\Model\Sale;
 
-use DateTime;
+use DateTimeInterface;
 
 /**
  * Class DetailAttribute.
@@ -20,76 +20,56 @@ class DetailAttribute
     /**
      * @var string
      */
-    private $code;
+    private ?string $codigo = null;
     /**
      * @var string
      */
-    private $name;
+    private ?string $nombre = null;
     /**
      * @var string
      */
-    private $value;
+    private ?string $valor = null;
     /**
-     * @var DateTime
+     * @var DateTimeInterface|null
      */
-    private $fecInicio;
+    private ?DateTimeInterface $fechaInicio = null;
     /**
-     * @var DateTime
+     * @var DateTimeInterface|null
      */
-    private $horaInicio;
+    private ?DateTimeInterface $horaInicio = null;
     /**
-     * @var DateTime
+     * @var DateTimeInterface|null
      */
-    private $fecFin;
+    private ?DateTimeInterface $fechaFin = null;
     /**
      * @var int
      */
-    private $duracion;
+    private ?int $duracion = null;
     /**
      * @var float
      */
-    private $cantidad;
+    private ?float $cantidad = null;
     /**
      * @var string
      */
-    private $unidad;
+    private ?string $unidad = null;
 
     /**
      * @return string
      */
-    public function getCode(): ?string
+    public function getCodigo(): ?string
     {
-        return $this->code;
+        return $this->codigo;
     }
 
     /**
-     * @param string $code
+     * @param string $codigo
      *
      * @return DetailAttribute
      */
-    public function setCode(?string $code): DetailAttribute
+    public function setCodigo(?string $codigo): DetailAttribute
     {
-        $this->code = $code;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getName(): ?string
-    {
-        return $this->name;
-    }
-
-    /**
-     * @param string $name
-     *
-     * @return DetailAttribute
-     */
-    public function setName(?string $name): DetailAttribute
-    {
-        $this->name = $name;
+        $this->codigo = $codigo;
 
         return $this;
     }
@@ -97,59 +77,79 @@ class DetailAttribute
     /**
      * @return string
      */
-    public function getValue(): ?string
+    public function getNombre(): ?string
     {
-        return $this->value;
+        return $this->nombre;
     }
 
     /**
-     * @param string $value
+     * @param string $nombre
      *
      * @return DetailAttribute
      */
-    public function setValue(?string $value): DetailAttribute
+    public function setNombre(?string $nombre): DetailAttribute
     {
-        $this->value = $value;
+        $this->nombre = $nombre;
 
         return $this;
     }
 
     /**
-     * @return DateTime
+     * @return string
      */
-    public function getFecInicio(): ?DateTime
+    public function getValor(): ?string
     {
-        return $this->fecInicio;
+        return $this->valor;
     }
 
     /**
-     * @param DateTime $fecInicio
+     * @param string $valor
      *
      * @return DetailAttribute
      */
-    public function setFecInicio(?DateTime $fecInicio): DetailAttribute
+    public function setValor(?string $valor): DetailAttribute
     {
-        $this->fecInicio = $fecInicio;
+        $this->valor = $valor;
 
         return $this;
     }
 
     /**
-     * @return DateTime
+     * @return DateTimeInterface|null
      */
-    public function getFecFin(): ?DateTime
+    public function getFechaInicio(): ?DateTimeInterface
     {
-        return $this->fecFin;
+        return $this->fechaInicio;
     }
 
     /**
-     * @param DateTime $fecFin
+     * @param DateTimeInterface|null $fechaInicio
      *
      * @return DetailAttribute
      */
-    public function setFecFin(?DateTime $fecFin): DetailAttribute
+    public function setFechaInicio(?DateTimeInterface $fechaInicio): DetailAttribute
     {
-        $this->fecFin = $fecFin;
+        $this->fechaInicio = $fechaInicio;
+
+        return $this;
+    }
+
+    /**
+     * @return DateTimeInterface|null
+     */
+    public function getFechaFin(): ?DateTimeInterface
+    {
+        return $this->fechaFin;
+    }
+
+    /**
+     * @param DateTimeInterface|null $fechaFin
+     *
+     * @return DetailAttribute
+     */
+    public function setFechaFin(?DateTimeInterface $fechaFin): DetailAttribute
+    {
+        $this->fechaFin = $fechaFin;
 
         return $this;
     }
@@ -177,19 +177,19 @@ class DetailAttribute
     /**
      * Hora de inicio (cbc:StartTime), p. ej. conceptos 3060 y 4047.
      *
-     * @return DateTime
+     * @return DateTimeInterface|null
      */
-    public function getHoraInicio(): ?DateTime
+    public function getHoraInicio(): ?DateTimeInterface
     {
         return $this->horaInicio;
     }
 
     /**
-     * @param DateTime $horaInicio
+     * @param DateTimeInterface|null $horaInicio
      *
      * @return DetailAttribute
      */
-    public function setHoraInicio(?DateTime $horaInicio): DetailAttribute
+    public function setHoraInicio(?DateTimeInterface $horaInicio): DetailAttribute
     {
         $this->horaInicio = $horaInicio;
 

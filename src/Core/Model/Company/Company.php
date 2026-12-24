@@ -18,32 +18,32 @@ class Company
     /**
      * @var string|null
      */
-    private $ruc;
+    private ?string $ruc = null;
 
     /**
      * @var string|null
      */
-    private $razonSocial;
+    private ?string $razonSocial = null;
 
     /**
      * @var string|null
      */
-    private $nombreComercial;
+    private ?string $nombreComercial = null;
 
     /**
      * @var Address|null
      */
-    private $address;
+    private ?Address $domicilio = null;
 
     /**
      * @var string|null
      */
-    private $email;
+    private ?string $email = null;
 
     /**
      * @var string|null
      */
-    private $telephone;
+    private ?string $telefono = null;
 
     /**
      * @return string|null
@@ -108,19 +108,19 @@ class Company
     /**
      * @return Address|null
      */
-    public function getAddress(): ?Address
+    public function getDomicilio(): ?Address
     {
-        return $this->address;
+        return $this->domicilio;
     }
 
     /**
-     * @param Address|null $address
+     * @param Address|null $domicilio
      *
      * @return Company
      */
-    public function setAddress(?Address $address): Company
+    public function setDomicilio(?Address $domicilio): Company
     {
-        $this->address = $address;
+        $this->domicilio = $domicilio;
 
         return $this;
     }
@@ -148,19 +148,19 @@ class Company
     /**
      * @return string|null
      */
-    public function getTelephone(): ?string
+    public function getTelefono(): ?string
     {
-        return $this->telephone;
+        return $this->telefono;
     }
 
     /**
-     * @param string|null $telephone
+     * @param string|null $telefono
      *
      * @return Company
      */
-    public function setTelephone(?string $telephone): Company
+    public function setTelefono(?string $telefono): Company
     {
-        $this->telephone = $telephone;
+        $this->telefono = $telefono;
 
         return $this;
     }

@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-namespace Greenter\Report;
+namespace Greenter\Core\Report;
 
 use Greenter\Model\DocumentInterface;
 
@@ -19,7 +19,7 @@ interface ReportInterface
 {
     /**
      * @param DocumentInterface $document
-     * @param array             $parameters
+     * @param array<string, mixed> $parameters
      *
      * @return string
      */

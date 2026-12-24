@@ -18,12 +18,14 @@ class Error
     /**
      * @var string
      */
-    protected $code;
+    protected ?string $code = null;
 
     /**
      * @var string
      */
-    protected $message;
+    protected ?string $message = null;
+
+    protected ?int $httpStatus = null;
 
     /**
      * Error constructor.
@@ -70,6 +72,24 @@ class Error
     public function setMessage(?string $message): self
     {
         $this->message = $message;
+
+        return $this;
+    }
+
+    /**
+     * Código HTTP de la respuesta, solo en los errores del API REST sin un código de SUNAT.
+     */
+    public function getHttpStatus(): ?int
+    {
+        return $this->httpStatus;
+    }
+
+    /**
+     * @return $this
+     */
+    public function setHttpStatus(?int $httpStatus): self
+    {
+        $this->httpStatus = $httpStatus;
 
         return $this;
     }

@@ -9,23 +9,21 @@ class Vehicle
     /**
      * @var string
      */
-    private $placa;
+    private ?string $placa = null;
     /**
      * @var string
      */
-    private $nroCirculacion;
+    private ?string $tarjetaCirculacion = null;
     /**
-     * @var string
+     * Autorización especial del vehículo (entidad emisora y número).
+     *
+     * @var Autorizacion|null
      */
-    private $codEmisor;
-    /**
-     * @var string
-     */
-    private $nroAutorizacion;
+    private ?Autorizacion $autorizacion = null;
     /**
      * @var Vehicle[]
      */
-    private $secundarios;
+    private ?array $secundarios = null;
 
     /**
      * @return string
@@ -48,54 +46,36 @@ class Vehicle
     /**
      * @return string
      */
-    public function getNroCirculacion(): ?string
+    public function getTarjetaCirculacion(): ?string
     {
-        return $this->nroCirculacion;
+        return $this->tarjetaCirculacion;
     }
 
     /**
-     * @param string|null $nroCirculacion
+     * @param string|null $tarjetaCirculacion
      * @return Vehicle
      */
-    public function setNroCirculacion(?string $nroCirculacion): Vehicle
+    public function setTarjetaCirculacion(?string $tarjetaCirculacion): Vehicle
     {
-        $this->nroCirculacion = $nroCirculacion;
+        $this->tarjetaCirculacion = $tarjetaCirculacion;
         return $this;
     }
 
     /**
-     * @return string
+     * @return Autorizacion|null
      */
-    public function getCodEmisor(): ?string
+    public function getAutorizacion(): ?Autorizacion
     {
-        return $this->codEmisor;
+        return $this->autorizacion;
     }
 
     /**
-     * @param string|null $codEmisor
+     * @param Autorizacion|null $autorizacion
      * @return Vehicle
      */
-    public function setCodEmisor(?string $codEmisor): Vehicle
+    public function setAutorizacion(?Autorizacion $autorizacion): Vehicle
     {
-        $this->codEmisor = $codEmisor;
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getNroAutorizacion(): ?string
-    {
-        return $this->nroAutorizacion;
-    }
-
-    /**
-     * @param string|null $nroAutorizacion
-     * @return Vehicle
-     */
-    public function setNroAutorizacion(?string $nroAutorizacion): Vehicle
-    {
-        $this->nroAutorizacion = $nroAutorizacion;
+        $this->autorizacion = $autorizacion;
         return $this;
     }
 

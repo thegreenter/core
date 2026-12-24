@@ -24,28 +24,28 @@ class Payment
      *
      * @var int|null
      */
-    private $numero;
+    private ?int $numero = null;
 
     /**
      * Moneda de pago (igual a la moneda del documento de referencia).
      *
      * @var string
      */
-    private $moneda;
+    private ?string $moneda = null;
 
     /**
      * Importe del pago sin retención.
      *
      * @var float
      */
-    private $importe;
+    private ?float $monto = null;
 
     /**
      * Fecha de pag.
      *
      * @var DateTimeInterface
      */
-    private $fecha;
+    private ?DateTimeInterface $fecha = null;
 
     /**
      * @return int|null
@@ -90,19 +90,19 @@ class Payment
     /**
      * @return float
      */
-    public function getImporte(): ?float
+    public function getMonto(): ?float
     {
-        return $this->importe;
+        return $this->monto;
     }
 
     /**
-     * @param float $importe
+     * @param float $monto
      *
      * @return Payment
      */
-    public function setImporte(?float $importe): Payment
+    public function setMonto(?float $monto): Payment
     {
-        $this->importe = $importe;
+        $this->monto = $monto;
 
         return $this;
     }

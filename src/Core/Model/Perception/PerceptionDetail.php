@@ -11,7 +11,7 @@ declare(strict_types=1);
 namespace Greenter\Model\Perception;
 
 use DateTimeInterface;
-use Greenter\Model\Retention\Exchange;
+use Greenter\Model\Retention\ExchangeRate;
 use Greenter\Model\Retention\Payment;
 
 /**
@@ -24,68 +24,68 @@ class PerceptionDetail
      *
      * @var string
      */
-    private $tipoDoc;
+    private ?string $tipoDoc = null;
 
     /**
      * Numero del documento relacionado (Serie-Correlativo).
      *
      * @var string
      */
-    private $numDoc;
+    private ?string $numero = null;
 
     /**
      * Fecha de Emision del documento relacionado.
      *
      * @var DateTimeInterface
      */
-    private $fechaEmision;
+    private ?DateTimeInterface $fechaEmision = null;
 
     /**
      * Importe total documento Relacionado.
      *
      * @var float
      */
-    private $impTotal;
+    private ?float $total = null;
 
     /**
      * Moneda del docoumento relacionado.
      *
      * @var string
      */
-    private $moneda;
+    private ?string $moneda = null;
 
     /**
-     * Datos del Cobro.
+     * Datos del Cobro (cac:Payment, máximo uno por documento relacionado).
      *
-     * @var Payment[]
+     * @var Payment
      */
-    private $cobros;
+    private ?Payment $cobro = null;
 
     /**
      * Fecha de Retención.
      *
      * @var DateTimeInterface
      */
-    private $fechaPercepcion;
+    private ?DateTimeInterface $fechaPercepcion = null;
 
     /**
      * Importe Percibido.
      *
      * @var float
      */
-    private $impPercibido;
+    private ?float $percibido = null;
 
     /**
      * Importe total a cobrar (neto).
      *
      * @var float
      */
-    private $impCobrar;
+    private ?float $netoCobrar = null;
 
     /**
-     * @var Exchange
+     * @var ExchangeRate
      */
-    private $tipoCambio;
+    private ?ExchangeRate $tipoCambio = null;
 
     /**
      * @return string
@@ -110,19 +110,19 @@ class PerceptionDetail
     /**
      * @return string
      */
-    public function getNumDoc(): ?string
+    public function getNumero(): ?string
     {
-        return $this->numDoc;
+        return $this->numero;
     }
 
     /**
-     * @param string $numDoc
+     * @param string $numero
      *
      * @return PerceptionDetail
      */
-    public function setNumDoc(?string $numDoc): PerceptionDetail
+    public function setNumero(?string $numero): PerceptionDetail
     {
-        $this->numDoc = $numDoc;
+        $this->numero = $numero;
 
         return $this;
     }
@@ -150,19 +150,19 @@ class PerceptionDetail
     /**
      * @return float
      */
-    public function getImpTotal(): ?float
+    public function getTotal(): ?float
     {
-        return $this->impTotal;
+        return $this->total;
     }
 
     /**
-     * @param float $impTotal
+     * @param float $total
      *
      * @return PerceptionDetail
      */
-    public function setImpTotal(?float $impTotal): PerceptionDetail
+    public function setTotal(?float $total): PerceptionDetail
     {
-        $this->impTotal = $impTotal;
+        $this->total = $total;
 
         return $this;
     }
@@ -188,21 +188,21 @@ class PerceptionDetail
     }
 
     /**
-     * @return Payment[]
+     * @return Payment
      */
-    public function getCobros(): ?array
+    public function getCobro(): ?Payment
     {
-        return $this->cobros;
+        return $this->cobro;
     }
 
     /**
-     * @param Payment[] $cobros
+     * @param Payment $cobro
      *
      * @return PerceptionDetail
      */
-    public function setCobros(?array $cobros): PerceptionDetail
+    public function setCobro(?Payment $cobro): PerceptionDetail
     {
-        $this->cobros = $cobros;
+        $this->cobro = $cobro;
 
         return $this;
     }
@@ -230,19 +230,19 @@ class PerceptionDetail
     /**
      * @return float
      */
-    public function getImpPercibido(): ?float
+    public function getPercibido(): ?float
     {
-        return $this->impPercibido;
+        return $this->percibido;
     }
 
     /**
-     * @param float $impPercibido
+     * @param float $percibido
      *
      * @return PerceptionDetail
      */
-    public function setImpPercibido(?float $impPercibido): PerceptionDetail
+    public function setPercibido(?float $percibido): PerceptionDetail
     {
-        $this->impPercibido = $impPercibido;
+        $this->percibido = $percibido;
 
         return $this;
     }
@@ -250,37 +250,37 @@ class PerceptionDetail
     /**
      * @return float
      */
-    public function getImpCobrar(): ?float
+    public function getNetoCobrar(): ?float
     {
-        return $this->impCobrar;
+        return $this->netoCobrar;
     }
 
     /**
-     * @param float $impCobrar
+     * @param float $netoCobrar
      *
      * @return PerceptionDetail
      */
-    public function setImpCobrar(?float $impCobrar): PerceptionDetail
+    public function setNetoCobrar(?float $netoCobrar): PerceptionDetail
     {
-        $this->impCobrar = $impCobrar;
+        $this->netoCobrar = $netoCobrar;
 
         return $this;
     }
 
     /**
-     * @return Exchange
+     * @return ExchangeRate
      */
-    public function getTipoCambio(): ?Exchange
+    public function getTipoCambio(): ?ExchangeRate
     {
         return $this->tipoCambio;
     }
 
     /**
-     * @param Exchange $tipoCambio
+     * @param ExchangeRate $tipoCambio
      *
      * @return PerceptionDetail
      */
-    public function setTipoCambio(?Exchange $tipoCambio): PerceptionDetail
+    public function setTipoCambio(?ExchangeRate $tipoCambio): PerceptionDetail
     {
         $this->tipoCambio = $tipoCambio;
 

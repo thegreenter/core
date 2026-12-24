@@ -18,61 +18,61 @@ class Address
     /**
      * @var string|null
      */
-    private $ubigueo;
+    private ?string $ubigeo = null;
 
     /**
      * @var string|null
      */
-    private $codigoPais = 'PE';
+    private ?string $pais = 'PE';
 
     /**
      * @var string|null
      */
-    private $departamento;
+    private ?string $departamento = null;
 
     /**
      * @var string|null
      */
-    private $provincia;
+    private ?string $provincia = null;
 
     /**
      * @var string|null
      */
-    private $distrito;
+    private ?string $distrito = null;
 
     /**
      * @var string|null
      */
-    private $urbanizacion;
+    private ?string $urbanizacion = null;
 
     /**
      * @var string|null
      */
-    private $direccion;
+    private ?string $direccion = null;
 
     /**
      * Codigo Local Anexo.
      *
      * @var string|null
      */
-    private $codLocal = '0000';
+    private ?string $codLocal = '0000';
 
     /**
      * @return string|null
      */
-    public function getUbigueo(): ?string
+    public function getUbigeo(): ?string
     {
-        return $this->ubigueo;
+        return $this->ubigeo;
     }
 
     /**
-     * @param string|null $ubigueo
+     * @param string|null $ubigeo
      *
      * @return Address
      */
-    public function setUbigueo(?string $ubigueo): Address
+    public function setUbigeo(?string $ubigeo): Address
     {
-        $this->ubigueo = $ubigueo;
+        $this->ubigeo = $ubigeo;
 
         return $this;
     }
@@ -80,19 +80,19 @@ class Address
     /**
      * @return string|null
      */
-    public function getCodigoPais(): ?string
+    public function getPais(): ?string
     {
-        return $this->codigoPais;
+        return $this->pais;
     }
 
     /**
-     * @param string|null $codigoPais
+     * @param string|null $pais
      *
      * @return Address
      */
-    public function setCodigoPais(?string $codigoPais): Address
+    public function setPais(?string $pais): Address
     {
-        $this->codigoPais = $codigoPais;
+        $this->pais = $pais;
 
         return $this;
     }

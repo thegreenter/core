@@ -25,36 +25,36 @@ class Summary implements DocumentInterface
     /**
      * @var string
      */
-    protected $correlativo;
+    protected ?string $correlativo = null;
 
     /**
      * Fecha de generación de los documentos a enviar en el resumen.
      *
      * @var DateTimeInterface
      */
-    protected $fecGeneracion;
+    protected ?DateTimeInterface $fechaDocumentos = null;
 
     /**
      * Fecha de generación del resumen.
      *
      * @var DateTimeInterface
      */
-    protected $fecResumen;
+    protected ?DateTimeInterface $fechaEmision = null;
 
     /**
      * @var string
      */
-    protected $moneda = 'PEN';
+    protected ?string $moneda = 'PEN';
 
     /**
      * @var Company
      */
-    protected $company;
+    protected ?Company $emisor = null;
 
     /**
      * @var SummaryDetail[]
      */
-    protected $details;
+    protected ?array $items = null;
 
     /**
      * @return string
@@ -79,19 +79,19 @@ class Summary implements DocumentInterface
     /**
      * @return DateTimeInterface
      */
-    public function getFecGeneracion(): ?DateTimeInterface
+    public function getFechaDocumentos(): ?DateTimeInterface
     {
-        return $this->fecGeneracion;
+        return $this->fechaDocumentos;
     }
 
     /**
-     * @param DateTimeInterface $fecGeneracion
+     * @param DateTimeInterface $fechaDocumentos
      *
      * @return Summary
      */
-    public function setFecGeneracion(?DateTimeInterface $fecGeneracion): Summary
+    public function setFechaDocumentos(?DateTimeInterface $fechaDocumentos): Summary
     {
-        $this->fecGeneracion = $fecGeneracion;
+        $this->fechaDocumentos = $fechaDocumentos;
 
         return $this;
     }
@@ -99,19 +99,19 @@ class Summary implements DocumentInterface
     /**
      * @return DateTimeInterface
      */
-    public function getFecResumen(): ?DateTimeInterface
+    public function getFechaEmision(): ?DateTimeInterface
     {
-        return $this->fecResumen;
+        return $this->fechaEmision;
     }
 
     /**
-     * @param DateTimeInterface $fecResumen
+     * @param DateTimeInterface $fechaEmision
      *
      * @return Summary
      */
-    public function setFecResumen(?DateTimeInterface $fecResumen): Summary
+    public function setFechaEmision(?DateTimeInterface $fechaEmision): Summary
     {
-        $this->fecResumen = $fecResumen;
+        $this->fechaEmision = $fechaEmision;
 
         return $this;
     }
@@ -139,19 +139,19 @@ class Summary implements DocumentInterface
     /**
      * @return Company
      */
-    public function getCompany(): ?Company
+    public function getEmisor(): ?Company
     {
-        return $this->company;
+        return $this->emisor;
     }
 
     /**
-     * @param Company $company
+     * @param Company $emisor
      *
      * @return Summary
      */
-    public function setCompany(?Company $company): Summary
+    public function setEmisor(?Company $emisor): Summary
     {
-        $this->company = $company;
+        $this->emisor = $emisor;
 
         return $this;
     }
@@ -159,19 +159,19 @@ class Summary implements DocumentInterface
     /**
      * @return SummaryDetail[]
      */
-    public function getDetails(): ?array
+    public function getItems(): ?array
     {
-        return $this->details;
+        return $this->items;
     }
 
     /**
-     * @param SummaryDetail[] $details
+     * @param SummaryDetail[] $items
      *
      * @return Summary
      */
-    public function setDetails(?array $details): Summary
+    public function setItems(?array $items): Summary
     {
-        $this->details = $details;
+        $this->items = $items;
 
         return $this;
     }
@@ -183,7 +183,7 @@ class Summary implements DocumentInterface
      */
     public function getXmlId(): string
     {
-        $fecResumenPe = $this->getDateWithTimezone($this->fecResumen);
+        $fecResumenPe = $this->getDateWithTimezone($this->fechaEmision);
         $parts = [
             'RC',
             $fecResumenPe->format('Ymd'),
@@ -200,6 +200,6 @@ class Summary implements DocumentInterface
      */
     public function getName(): string
     {
-        return $this->company->getRuc().'-'.$this->getXmlId();
+        return $this->emisor->getRuc().'-'.$this->getXmlId();
     }
 }

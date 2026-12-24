@@ -11,34 +11,34 @@ declare(strict_types=1);
 namespace Greenter\Model\Despatch;
 
 /**
- * Class Direction.
+ * Class Location.
  */
-class Direction
+class Location
 {
     /**
      * @var string
      */
-    private $ubigueo;
+    private ?string $ubigeo = null;
 
     /**
      * Direccion completa y detallada.
      *
      * @var string
      */
-    private $direccion;
+    private ?string $direccion = null;
 
     /**
      * Código de establecimiento de punto de llegada.
      *
      * @var string
      */
-    private $codLocal;
+    private ?string $codLocal = null;
     /**
      * Número de RUC asociado al punto de llegada.
      *
      * @var string
      */
-    private $ruc;
+    private ?string $ruc = null;
     /**
      * Latitud del punto de georreferencia, en grados decimales (cbc:LatitudeDegreesMeasure),
      * hasta 3 enteros y 8 decimales.
@@ -48,42 +48,42 @@ class Direction
      *
      * @var float|null
      */
-    private $latitud;
+    private ?float $latitud = null;
     /**
      * Longitud del punto de georreferencia, en grados decimales (cbc:LongitudeDegreesMeasure),
      * hasta 3 enteros y 8 decimales.
      *
      * @var float|null
      */
-    private $longitud;
+    private ?float $longitud = null;
     /**
-     * Direction constructor.
+     * Location constructor.
      *
-     * @param string|null $ubigueo
+     * @param string|null $ubigeo
      * @param string|null $direccion
      */
-    public function __construct(?string $ubigueo, ?string $direccion)
+    public function __construct(?string $ubigeo, ?string $direccion)
     {
-        $this->ubigueo = $ubigueo;
+        $this->ubigeo = $ubigeo;
         $this->direccion = $direccion;
     }
 
     /**
      * @return string
      */
-    public function getUbigueo(): ?string
+    public function getUbigeo(): ?string
     {
-        return $this->ubigueo;
+        return $this->ubigeo;
     }
 
     /**
-     * @param string $ubigueo
+     * @param string $ubigeo
      *
-     * @return Direction
+     * @return Location
      */
-    public function setUbigueo(?string $ubigueo): Direction
+    public function setUbigeo(?string $ubigeo): Location
     {
-        $this->ubigueo = $ubigueo;
+        $this->ubigeo = $ubigeo;
 
         return $this;
     }
@@ -99,9 +99,9 @@ class Direction
     /**
      * @param string $direccion
      *
-     * @return Direction
+     * @return Location
      */
-    public function setDireccion(?string $direccion): Direction
+    public function setDireccion(?string $direccion): Location
     {
         $this->direccion = $direccion;
 
@@ -118,9 +118,9 @@ class Direction
 
     /**
      * @param string|null $codLocal
-     * @return Direction
+     * @return Location
      */
-    public function setCodLocal(?string $codLocal): Direction
+    public function setCodLocal(?string $codLocal): Location
     {
         $this->codLocal = $codLocal;
         return $this;
@@ -136,9 +136,9 @@ class Direction
 
     /**
      * @param string|null $ruc
-     * @return Direction
+     * @return Location
      */
-    public function setRuc(?string $ruc): Direction
+    public function setRuc(?string $ruc): Location
     {
         $this->ruc = $ruc;
         return $this;
@@ -154,9 +154,9 @@ class Direction
 
     /**
      * @param float|null $latitud
-     * @return Direction
+     * @return Location
      */
-    public function setLatitud(?float $latitud): Direction
+    public function setLatitud(?float $latitud): Location
     {
         $this->latitud = $latitud;
         return $this;
@@ -172,9 +172,9 @@ class Direction
 
     /**
      * @param float|null $longitud
-     * @return Direction
+     * @return Location
      */
-    public function setLongitud(?float $longitud): Direction
+    public function setLongitud(?float $longitud): Location
     {
         $this->longitud = $longitud;
         return $this;

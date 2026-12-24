@@ -14,54 +14,46 @@ class Detraction
      *
      * @var float
      */
-    private $percent;
+    private ?float $porcentaje = null;
 
     /**
      * Monto de la detracción.
      *
      * @var float
      */
-    private $mount;
+    private ?float $monto = null;
 
     /**
      * @var string
      */
-    private $ctaBanco;
+    private ?string $cuenta = null;
 
     /**
      * @var string
      */
-    private $codMedioPago;
+    private ?string $medioPago = null;
 
     /**
      * @var string
      */
-    private $codBienDetraccion;
-
-    /**
-     * Valor referencial, en el caso de detracciones
-     * al transporte de bienes por vía terrestre.
-     *
-     * @var float
-     */
-    private $valueRef;
+    private ?string $codBien = null;
 
     /**
      * @return float
      */
-    public function getPercent(): ?float
+    public function getPorcentaje(): ?float
     {
-        return $this->percent;
+        return $this->porcentaje;
     }
 
     /**
-     * @param float $percent
+     * @param float $porcentaje
      *
      * @return Detraction
      */
-    public function setPercent(?float $percent): Detraction
+    public function setPorcentaje(?float $porcentaje): Detraction
     {
-        $this->percent = $percent;
+        $this->porcentaje = $porcentaje;
 
         return $this;
     }
@@ -69,19 +61,19 @@ class Detraction
     /**
      * @return float
      */
-    public function getMount(): ?float
+    public function getMonto(): ?float
     {
-        return $this->mount;
+        return $this->monto;
     }
 
     /**
-     * @param float $mount
+     * @param float $monto
      *
      * @return Detraction
      */
-    public function setMount(?float $mount): Detraction
+    public function setMonto(?float $monto): Detraction
     {
-        $this->mount = $mount;
+        $this->monto = $monto;
 
         return $this;
     }
@@ -89,19 +81,19 @@ class Detraction
     /**
      * @return string
      */
-    public function getCtaBanco(): ?string
+    public function getCuenta(): ?string
     {
-        return $this->ctaBanco;
+        return $this->cuenta;
     }
 
     /**
-     * @param string $ctaBanco
+     * @param string $cuenta
      *
      * @return Detraction
      */
-    public function setCtaBanco(?string $ctaBanco): Detraction
+    public function setCuenta(?string $cuenta): Detraction
     {
-        $this->ctaBanco = $ctaBanco;
+        $this->cuenta = $cuenta;
 
         return $this;
     }
@@ -109,19 +101,19 @@ class Detraction
     /**
      * @return string
      */
-    public function getCodMedioPago(): ?string
+    public function getMedioPago(): ?string
     {
-        return $this->codMedioPago;
+        return $this->medioPago;
     }
 
     /**
-     * @param string $codMedioPago
+     * @param string $medioPago
      *
      * @return Detraction
      */
-    public function setCodMedioPago(?string $codMedioPago): Detraction
+    public function setMedioPago(?string $medioPago): Detraction
     {
-        $this->codMedioPago = $codMedioPago;
+        $this->medioPago = $medioPago;
 
         return $this;
     }
@@ -129,39 +121,19 @@ class Detraction
     /**
      * @return string
      */
-    public function getCodBienDetraccion(): ?string
+    public function getCodBien(): ?string
     {
-        return $this->codBienDetraccion;
+        return $this->codBien;
     }
 
     /**
-     * @param string $codBienDetraccion
+     * @param string $codBien
      *
      * @return Detraction
      */
-    public function setCodBienDetraccion(?string $codBienDetraccion): Detraction
+    public function setCodBien(?string $codBien): Detraction
     {
-        $this->codBienDetraccion = $codBienDetraccion;
-
-        return $this;
-    }
-
-    /**
-     * @return float
-     */
-    public function getValueRef(): ?float
-    {
-        return $this->valueRef;
-    }
-
-    /**
-     * @param float $valueRef
-     *
-     * @return Detraction
-     */
-    public function setValueRef(?float $valueRef): Detraction
-    {
-        $this->valueRef = $valueRef;
+        $this->codBien = $codBien;
 
         return $this;
     }

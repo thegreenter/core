@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Greenter\Validator;
+namespace Greenter\Core\Validator;
 
 /**
  * Interface ErrorCodeProviderInterface.
@@ -10,7 +10,7 @@ namespace Greenter\Validator;
 interface ErrorCodeProviderInterface
 {
     /**
-     * @return array
+     * @return array<string, string>|null Mensajes por código de error
      */
     public function getAll(): ?array;
 

@@ -26,94 +26,72 @@ class Invoice extends BaseSale
      *
      * @var string
      */
-    private $tipoOperacion;
+    private ?string $tipoOperacion = null;
 
     /**
      * @var DateTimeInterface
      */
-    private $fecVencimiento;
+    private ?DateTimeInterface $fechaVencimiento = null;
 
     /**
      * @var float
      */
-    private $sumDsctoGlobal;
-
-    /**
-     * @var float
-     */
-    private $mtoDescuentos;
-
-    /**
-     * @var float
-     */
-    private $sumOtrosDescuentos;
+    private ?float $otrosDescuentos = null;
 
     /**
      * @var Charge[]
      */
-    private $descuentos;
+    private ?array $descuentos = null;
 
     /**
      * @var Charge[]
      */
-    private $cargos;
+    private ?array $cargos = null;
 
     /**
      * @var float
      */
-    private $mtoCargos;
-
-    /**
-     * @var float
-     */
-    private $totalAnticipos;
+    private ?float $totalAnticipos = null;
 
     /**
      * @var SalePerception
      */
-    private $perception;
-
-    /**
-     * Utilizado cuando se trata de una Factura Guia.
-     *
-     * @var EmbededDespatch
-     */
-    private $guiaEmbebida;
+    private ?SalePerception $percepcion = null;
 
     /**
      * @var Prepayment[]
      */
-    private $anticipos;
+    private ?array $anticipos = null;
 
     /**
      * @var Detraction
      */
-    private $detraccion;
+    private ?Detraction $detraccion = null;
 
     /**
      * @var Client
      */
-    private $seller;
+    private ?Client $vendedor = null;
 
     /**
      * @var float
      */
-    private $valorVenta;
+    private ?float $valorVenta = null;
 
     /**
      * @var float
      */
-    private $subTotal;
+    private ?float $precioVenta = null;
 
     /**
      * @var string
      */
-    private $observacion;
+    private ?string $observacion = null;
 
     /**
      * @var Address
      */
-    private $direccionEntrega;
+    private ?Address $direccionEntrega = null;
 
     /**
      * Dirección en el país o lugar de destino del adquirente (cac:PhysicalLocation):
@@ -121,14 +99,14 @@ class Invoice extends BaseSale
      *
      * @var Address|null
      */
-    private $direccionDestino;
+    private ?Address $direccionDestino = null;
 
     /**
      * Incoterm (cac:DeliveryTerms/cbc:ID): campo 62 de Factura2_0 y 61 de Boleta2_0.
      *
      * @var string|null
      */
-    private $incoterm;
+    private ?string $incoterm = null;
 
     /**
      * Agente de ventas: su tipo y número de documento (cac:AccountingSupplierParty/
@@ -136,14 +114,14 @@ class Invoice extends BaseSale
      *
      * @var Client|null
      */
-    private $agenteVentas;
+    private ?Client $agenteVentas = null;
 
     /**
      * Medio de pago (cac:PaymentMeans): campos 158 y 159 de Factura2_0 y 87 y 88 de Boleta2_0.
      *
      * @var MedioPago|null
      */
-    private $medioPago;
+    private ?MedioPago $medioPago = null;
 
     /**
      * @return string
@@ -168,19 +146,19 @@ class Invoice extends BaseSale
     /**
      * @return DateTimeInterface
      */
-    public function getFecVencimiento(): ?DateTimeInterface
+    public function getFechaVencimiento(): ?DateTimeInterface
     {
-        return $this->fecVencimiento;
+        return $this->fechaVencimiento;
     }
 
     /**
-     * @param DateTimeInterface $fecVencimiento
+     * @param DateTimeInterface $fechaVencimiento
      *
      * @return Invoice
      */
-    public function setFecVencimiento(?DateTimeInterface $fecVencimiento): Invoice
+    public function setFechaVencimiento(?DateTimeInterface $fechaVencimiento): Invoice
     {
-        $this->fecVencimiento = $fecVencimiento;
+        $this->fechaVencimiento = $fechaVencimiento;
 
         return $this;
     }
@@ -188,59 +166,19 @@ class Invoice extends BaseSale
     /**
      * @return float
      */
-    public function getSumDsctoGlobal(): ?float
+    public function getOtrosDescuentos(): ?float
     {
-        return $this->sumDsctoGlobal;
+        return $this->otrosDescuentos;
     }
 
     /**
-     * @param float $sumDsctoGlobal
+     * @param float $otrosDescuentos
      *
      * @return Invoice
      */
-    public function setSumDsctoGlobal(?float $sumDsctoGlobal): Invoice
+    public function setOtrosDescuentos(?float $otrosDescuentos): Invoice
     {
-        $this->sumDsctoGlobal = $sumDsctoGlobal;
-
-        return $this;
-    }
-
-    /**
-     * @return float
-     */
-    public function getMtoDescuentos(): ?float
-    {
-        return $this->mtoDescuentos;
-    }
-
-    /**
-     * @param float $mtoDescuentos
-     *
-     * @return Invoice
-     */
-    public function setMtoDescuentos(?float $mtoDescuentos): Invoice
-    {
-        $this->mtoDescuentos = $mtoDescuentos;
-
-        return $this;
-    }
-
-    /**
-     * @return float
-     */
-    public function getSumOtrosDescuentos(): ?float
-    {
-        return $this->sumOtrosDescuentos;
-    }
-
-    /**
-     * @param float $sumOtrosDescuentos
-     *
-     * @return Invoice
-     */
-    public function setSumOtrosDescuentos(?float $sumOtrosDescuentos): Invoice
-    {
-        $this->sumOtrosDescuentos = $sumOtrosDescuentos;
+        $this->otrosDescuentos = $otrosDescuentos;
 
         return $this;
     }
@@ -288,26 +226,6 @@ class Invoice extends BaseSale
     /**
      * @return float
      */
-    public function getMtoCargos(): ?float
-    {
-        return $this->mtoCargos;
-    }
-
-    /**
-     * @param float $mtoCargos
-     *
-     * @return Invoice
-     */
-    public function setMtoCargos(?float $mtoCargos): Invoice
-    {
-        $this->mtoCargos = $mtoCargos;
-
-        return $this;
-    }
-
-    /**
-     * @return float
-     */
     public function getTotalAnticipos(): ?float
     {
         return $this->totalAnticipos;
@@ -328,39 +246,19 @@ class Invoice extends BaseSale
     /**
      * @return SalePerception
      */
-    public function getPerception(): ?SalePerception
+    public function getPercepcion(): ?SalePerception
     {
-        return $this->perception;
+        return $this->percepcion;
     }
 
     /**
-     * @param SalePerception $perception
+     * @param SalePerception $percepcion
      *
      * @return Invoice
      */
-    public function setPerception(?SalePerception $perception): Invoice
+    public function setPercepcion(?SalePerception $percepcion): Invoice
     {
-        $this->perception = $perception;
-
-        return $this;
-    }
-
-    /**
-     * @return EmbededDespatch
-     */
-    public function getGuiaEmbebida(): ?EmbededDespatch
-    {
-        return $this->guiaEmbebida;
-    }
-
-    /**
-     * @param EmbededDespatch $guiaEmbebida
-     *
-     * @return Invoice
-     */
-    public function setGuiaEmbebida(?EmbededDespatch $guiaEmbebida): Invoice
-    {
-        $this->guiaEmbebida = $guiaEmbebida;
+        $this->percepcion = $percepcion;
 
         return $this;
     }
@@ -408,19 +306,19 @@ class Invoice extends BaseSale
     /**
      * @return Client
      */
-    public function getSeller(): ?Client
+    public function getVendedor(): ?Client
     {
-        return $this->seller;
+        return $this->vendedor;
     }
 
     /**
-     * @param Client $seller
+     * @param Client $vendedor
      *
      * @return Invoice
      */
-    public function setSeller(?Client $seller): Invoice
+    public function setVendedor(?Client $vendedor): Invoice
     {
-        $this->seller = $seller;
+        $this->vendedor = $vendedor;
 
         return $this;
     }
@@ -448,19 +346,19 @@ class Invoice extends BaseSale
     /**
      * @return float
      */
-    public function getSubTotal(): ?float
+    public function getPrecioVenta(): ?float
     {
-        return $this->subTotal;
+        return $this->precioVenta;
     }
 
     /**
-     * @param float $subTotal
+     * @param float $precioVenta
      *
      * @return Invoice
      */
-    public function setSubTotal(?float $subTotal): Invoice
+    public function setPrecioVenta(?float $precioVenta): Invoice
     {
-        $this->subTotal = $subTotal;
+        $this->precioVenta = $precioVenta;
 
         return $this;
     }

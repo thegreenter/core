@@ -10,7 +10,8 @@ declare(strict_types=1);
 
 namespace Greenter\Model\Despatch;
 
-use DateTime;
+use DateTimeInterface;
+use InvalidArgumentException;
 
 /**
  * Class Shipment.
@@ -22,25 +23,19 @@ class Shipment
      *
      * @var string
      */
-    private $codTraslado;
+    private ?string $codMotivo = null;
     /**
      * Descripción de motivo de traslado.
      *
      * @var string
      */
-    private $desTraslado;
+    private ?string $motivo = null;
     /**
      * Sustento de la diferencia del Peso bruto total de la carga respecto al peso de los ítems seleccionados.
      *
      * @var string
      */
-    private $sustentoPeso;
-    /**
-     * Indicador de Transbordo Programado.
-     *
-     * @var bool
-     */
-    private $indTransbordo;
+    private ?string $sustentoPeso = null;
     /**
      * Indicador de traslado, Retorno, Transbordo, etc.
      * opciones:
@@ -54,117 +49,104 @@ class Shipment
      *
      * @var string[]
      */
-    private $indicadores;
+    private ?array $indicadores = null;
     /**
      * Peso bruto total de los ítems seleccionados (en KGM).
      *
      * @var float
      */
-    private $pesoItems;
+    private ?float $pesoItems = null;
     /**
      * @var float
      */
-    private $pesoTotal;
+    private ?float $pesoTotal = null;
     /**
      * @var string
      */
-    private $undPesoTotal;
+    private ?string $unidadPeso = null;
     /**
      * Numero de Bultos.
      *
      * @var int
      */
-    private $numBultos;
+    private ?int $bultos = null;
     /**
      * @var string
      */
-    private $modTraslado;
+    private ?string $modalidad = null;
     /**
      * Fecha de inicio del traslado.
      *
-     * @var DateTime
+     * @var DateTimeInterface|null
      */
-    private $fecTraslado;
+    private ?DateTimeInterface $fechaTraslado = null;
     /**
      * Fecha de entrega de bienes al transportista.
      *
-     * @var DateTime
+     * @var DateTimeInterface|null
      */
-    private $fecEntregaBienes;
+    private ?DateTimeInterface $fechaEntrega = null;
     /**
-     * Numero de Contenedor (Motivo Importación).
+     * Contenedores: cada uno con su número y su precinto.
      *
-     * @var string
+     * @var Contenedor[]|null
      */
-    private $numContenedor;
-    /**
-     * Contenedores: cada uno con su número y su precinto (Contenedor), o, como
-     * antes, solo el texto que se escribe como precinto.
-     *
-     * @var Contenedor[]|string[]
-     */
-    private $contenedores;
+    private ?array $contenedores = null;
     /**
      * Autorización especial del remitente (campo 10).
      *
      * @var Autorizacion|null
      */
-    private $autorizacion;
-    /**
-     * Codigo del Puerto. (Puerto o Aeropuerto de embarque/desembarque).
-     *
-     * @var string
-     */
-    private $codPuerto;
+    private ?Autorizacion $autorizacionRemitente = null;
     /**
      * @var Puerto
      */
-    private $puerto;
+    private ?Puerto $puerto = null;
     /**
      * @var Puerto
      */
-    private $aeropuerto;
+    private ?Puerto $aeropuerto = null;
     /**
      * @var Transportist
      */
-    private $transportista;
+    private ?Transportist $transportista = null;
     /**
      * Vehiculo Principal.
      *
      * @var Vehicle
      */
-    private $vehiculo;
+    private ?Vehicle $vehiculo = null;
     /**
      * Conductores principales y secundarios.
      *
      * @var Driver[]
      */
-    private $choferes;
+    private ?array $conductores = null;
     /**
-     * @var Direction
+     * @var Location
      */
-    private $llegada;
+    private ?Location $llegada = null;
     /**
-     * @var Direction
+     * @var Location
      */
-    private $partida;
+    private ?Location $partida = null;
 
     /**
      * @return string
      */
-    public function getCodTraslado(): ?string
+    public function getCodMotivo(): ?string
     {
-        return $this->codTraslado;
+        return $this->codMotivo;
     }
 
     /**
-     * @param string $codTraslado
+     * @param string $codMotivo
      *
      * @return Shipment
      */
-    public function setCodTraslado(?string $codTraslado): Shipment
+    public function setCodMotivo(?string $codMotivo): Shipment
     {
-        $this->codTraslado = $codTraslado;
+        $this->codMotivo = $codMotivo;
 
         return $this;
     }
@@ -172,19 +154,19 @@ class Shipment
     /**
      * @return string
      */
-    public function getDesTraslado(): ?string
+    public function getMotivo(): ?string
     {
-        return $this->desTraslado;
+        return $this->motivo;
     }
 
     /**
-     * @param string $desTraslado
+     * @param string $motivo
      *
      * @return Shipment
      */
-    public function setDesTraslado(?string $desTraslado): Shipment
+    public function setMotivo(?string $motivo): Shipment
     {
-        $this->desTraslado = $desTraslado;
+        $this->motivo = $motivo;
 
         return $this;
     }
@@ -204,28 +186,6 @@ class Shipment
     public function setSustentoPeso(?string $sustentoPeso): Shipment
     {
         $this->sustentoPeso = $sustentoPeso;
-        return $this;
-    }
-
-    /**
-     * @return bool
-     */
-    public function isIndTransbordo(): ?bool
-    {
-        return $this->indTransbordo;
-    }
-
-    /**
-     * @deprecated use setIndicadores
-     *
-     * @param bool $indTransbordo
-     *
-     * @return Shipment
-     */
-    public function setIndTransbordo(?bool $indTransbordo): Shipment
-    {
-        $this->indTransbordo = $indTransbordo;
-
         return $this;
     }
 
@@ -288,19 +248,19 @@ class Shipment
     /**
      * @return string
      */
-    public function getUndPesoTotal(): ?string
+    public function getUnidadPeso(): ?string
     {
-        return $this->undPesoTotal;
+        return $this->unidadPeso;
     }
 
     /**
-     * @param string $undPesoTotal
+     * @param string $unidadPeso
      *
      * @return Shipment
      */
-    public function setUndPesoTotal(?string $undPesoTotal): Shipment
+    public function setUnidadPeso(?string $unidadPeso): Shipment
     {
-        $this->undPesoTotal = $undPesoTotal;
+        $this->unidadPeso = $unidadPeso;
 
         return $this;
     }
@@ -308,19 +268,19 @@ class Shipment
     /**
      * @return int
      */
-    public function getNumBultos(): ?int
+    public function getBultos(): ?int
     {
-        return $this->numBultos;
+        return $this->bultos;
     }
 
     /**
-     * @param int $numBultos
+     * @param int $bultos
      *
      * @return Shipment
      */
-    public function setNumBultos(?int $numBultos): Shipment
+    public function setBultos(?int $bultos): Shipment
     {
-        $this->numBultos = $numBultos;
+        $this->bultos = $bultos;
 
         return $this;
     }
@@ -328,87 +288,65 @@ class Shipment
     /**
      * @return string
      */
-    public function getModTraslado(): ?string
+    public function getModalidad(): ?string
     {
-        return $this->modTraslado;
+        return $this->modalidad;
     }
 
     /**
-     * @param string $modTraslado
+     * @param string $modalidad
      *
      * @return Shipment
      */
-    public function setModTraslado(?string $modTraslado): Shipment
+    public function setModalidad(?string $modalidad): Shipment
     {
-        $this->modTraslado = $modTraslado;
+        $this->modalidad = $modalidad;
 
         return $this;
     }
 
     /**
-     * @return DateTime
+     * @return DateTimeInterface|null
      */
-    public function getFecTraslado(): ?DateTime
+    public function getFechaTraslado(): ?DateTimeInterface
     {
-        return $this->fecTraslado;
+        return $this->fechaTraslado;
     }
 
     /**
-     * @param DateTime $fecTraslado
+     * @param DateTimeInterface|null $fechaTraslado
      *
      * @return Shipment
      */
-    public function setFecTraslado(?DateTime $fecTraslado): Shipment
+    public function setFechaTraslado(?DateTimeInterface $fechaTraslado): Shipment
     {
-        $this->fecTraslado = $fecTraslado;
+        $this->fechaTraslado = $fechaTraslado;
 
         return $this;
     }
 
     /**
-     * @return DateTime
+     * @return DateTimeInterface|null
      */
-    public function getFecEntregaBienes(): ?DateTime
+    public function getFechaEntrega(): ?DateTimeInterface
     {
-        return $this->fecEntregaBienes;
+        return $this->fechaEntrega;
     }
 
     /**
-     * @param DateTime $fecEntregaBienes
+     * @param DateTimeInterface|null $fechaEntrega
      *
      * @return Shipment
      */
-    public function setFecEntregaBienes(?DateTime $fecEntregaBienes): Shipment
+    public function setFechaEntrega(?DateTimeInterface $fechaEntrega): Shipment
     {
-        $this->fecEntregaBienes = $fecEntregaBienes;
+        $this->fechaEntrega = $fechaEntrega;
 
         return $this;
     }
 
     /**
-     * @return string
-     */
-    public function getNumContenedor(): ?string
-    {
-        return $this->numContenedor;
-    }
-
-    /**
-     * @deprecated use setContenedores
-     *
-     * @param string $numContenedor
-     *
-     * @return Shipment
-     */
-    public function setNumContenedor(?string $numContenedor): Shipment
-    {
-        $this->numContenedor = $numContenedor;
-
-        return $this;
-    }
-
-    /**
-     * @return Contenedor[]|string[]
+     * @return Contenedor[]|null
      */
     public function getContenedores(): ?array
     {
@@ -416,34 +354,19 @@ class Shipment
     }
 
     /**
-     * @param Contenedor[]|string[] $contenedores
+     * @param Contenedor[]|null $contenedores
      * @return Shipment
+     * @throws InvalidArgumentException Si algún elemento no es un Contenedor
      */
     public function setContenedores(?array $contenedores): Shipment
     {
+        foreach ($contenedores ?? [] as $contenedor) {
+            if (!$contenedor instanceof Contenedor) {
+                throw new InvalidArgumentException('Cada contenedor debe ser una instancia de '.Contenedor::class);
+            }
+        }
+
         $this->contenedores = $contenedores;
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getCodPuerto(): ?string
-    {
-        return $this->codPuerto;
-    }
-
-    /**
-     * @deprecated use setPuerto
-     *
-     * @param string $codPuerto
-     *
-     * @return Shipment
-     */
-    public function setCodPuerto(?string $codPuerto): Shipment
-    {
-        $this->codPuerto = $codPuerto;
-
         return $this;
     }
 
@@ -524,35 +447,35 @@ class Shipment
     /**
      * @return Driver[]
      */
-    public function getChoferes(): ?array
+    public function getConductores(): ?array
     {
-        return $this->choferes;
+        return $this->conductores;
     }
 
     /**
-     * @param Driver[] $choferes
+     * @param Driver[] $conductores
      * @return Shipment
      */
-    public function setChoferes(?array $choferes): Shipment
+    public function setConductores(?array $conductores): Shipment
     {
-        $this->choferes = $choferes;
+        $this->conductores = $conductores;
         return $this;
     }
 
     /**
-     * @return Direction
+     * @return Location
      */
-    public function getLlegada(): ?Direction
+    public function getLlegada(): ?Location
     {
         return $this->llegada;
     }
 
     /**
-     * @param Direction $llegada
+     * @param Location $llegada
      *
      * @return Shipment
      */
-    public function setLlegada(?Direction $llegada): Shipment
+    public function setLlegada(?Location $llegada): Shipment
     {
         $this->llegada = $llegada;
 
@@ -560,19 +483,19 @@ class Shipment
     }
 
     /**
-     * @return Direction
+     * @return Location
      */
-    public function getPartida(): ?Direction
+    public function getPartida(): ?Location
     {
         return $this->partida;
     }
 
     /**
-     * @param Direction $partida
+     * @param Location $partida
      *
      * @return Shipment
      */
-    public function setPartida(?Direction $partida): Shipment
+    public function setPartida(?Location $partida): Shipment
     {
         $this->partida = $partida;
 
@@ -582,19 +505,19 @@ class Shipment
     /**
      * @return Autorizacion|null
      */
-    public function getAutorizacion(): ?Autorizacion
+    public function getAutorizacionRemitente(): ?Autorizacion
     {
-        return $this->autorizacion;
+        return $this->autorizacionRemitente;
     }
 
     /**
-     * @param Autorizacion|null $autorizacion
+     * @param Autorizacion|null $autorizacionRemitente
      *
      * @return Shipment
      */
-    public function setAutorizacion(?Autorizacion $autorizacion): Shipment
+    public function setAutorizacionRemitente(?Autorizacion $autorizacionRemitente): Shipment
     {
-        $this->autorizacion = $autorizacion;
+        $this->autorizacionRemitente = $autorizacionRemitente;
 
         return $this;
     }

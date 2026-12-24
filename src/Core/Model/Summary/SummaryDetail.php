@@ -11,6 +11,7 @@ declare(strict_types=1);
 
 namespace Greenter\Model\Summary;
 
+use Greenter\Model\Client\Client;
 use Greenter\Model\Sale\Document;
 
 /**
@@ -21,60 +22,50 @@ class SummaryDetail
     /**
      * @var string
      */
-    private $tipoDoc;
+    private ?string $tipoDoc = null;
 
     /**
      * @var string
      */
-    private $serieNro;
+    private ?string $numero = null;
 
     /**
-     * @var string
-     */
-    private $clienteTipo;
-
-    /**
-     * @var string
-     */
-    private $clienteNro;
-
-    /**
-     * Apellidos y nombres, denominación o razón social del adquiriente o usuario.
+     * Adquirente o usuario: tipo y número de documento, y apellidos y nombres o razón social.
      *
-     * @var string|null
+     * @var Client|null
      */
-    private $clienteNombre;
+    private ?Client $cliente = null;
 
     /**
      * Boleta de Venta que se modifica.
      *
      * @var Document
      */
-    private $docReferencia;
+    private ?Document $docAfectado = null;
 
     /**
      * @var SummaryPerception
      */
-    private $percepcion;
+    private ?SummaryPerception $percepcion = null;
 
     /**
      * Operaciones gratuitas desagregadas (catálogo 11: 06-09) e IGV de gratuitas (9996).
      *
      * @var SummaryGratuitas|null
      */
-    private $gratuitas;
+    private ?SummaryGratuitas $gratuitas = null;
 
     /**
      * Estado del item (catalog: 19).
      *
      * @var string
      */
-    private $estado;
+    private ?string $operacion = null;
 
     /**
      * @var float
      */
-    private $total;
+    private ?float $total = null;
 
     /**
      * @var ?float
@@ -84,65 +75,54 @@ class SummaryDetail
     /**
      * @var float
      */
-    private $mtoOperGravadas;
+    private ?float $totalGravadas = null;
 
     /**
      * @var float
      */
-    private $mtoOperInafectas;
+    private ?float $totalInafectas = null;
 
     /**
      * @var float
      */
-    private $mtoOperExoneradas;
+    private ?float $totalExoneradas = null;
 
     /**
      * @var float
      */
-    private $mtoOperExportacion;
-
-    /**
-     * Operaciones gratuitas consolidadas (catálogo 11: 05).
-     *
-     * @deprecated El código 05 "Gratuitas" del catálogo 11 deja de ser válido a partir del
-     *             2027-01-01 (hoja «Control de Cambios» de las reglas de validación SUNAT
-     *             26.08.2026). Usar setGratuitas() con SummaryGratuitas (códigos 06, 07, 08 y 09).
-     *
-     * @var float
-     */
-    private $mtoOperGratuitas;
+    private ?float $totalExportacion = null;
 
     /**
      * Otros Cargos.
      *
      * @var float
      */
-    private $mtoOtrosCargos;
+    private ?float $otrosCargos = null;
 
     /**
      * @var float
      */
-    private $mtoIGV;
+    private ?float $igv = null;
 
     /**
      * @var float
      */
-    private $mtoIvap;
+    private ?float $ivap = null;
 
     /**
      * @var float
      */
-    private $mtoISC;
+    private ?float $isc = null;
 
     /**
      * @var float
      */
-    private $mtoOtrosTributos;
+    private ?float $otrosTributos = null;
 
     /**
      * @var float
      */
-    private $mtoIcbper;
+    private ?float $icbper = null;
 
     /**
      * @return string
@@ -167,79 +147,39 @@ class SummaryDetail
     /**
      * @return string
      */
-    public function getSerieNro(): ?string
+    public function getNumero(): ?string
     {
-        return $this->serieNro;
+        return $this->numero;
     }
 
     /**
-     * @param string $serieNro
+     * @param string $numero
      *
      * @return SummaryDetail
      */
-    public function setSerieNro(?string $serieNro): SummaryDetail
+    public function setNumero(?string $numero): SummaryDetail
     {
-        $this->serieNro = $serieNro;
+        $this->numero = $numero;
 
         return $this;
     }
 
     /**
-     * @return string
+     * @return Client|null
      */
-    public function getClienteTipo(): ?string
+    public function getCliente(): ?Client
     {
-        return $this->clienteTipo;
+        return $this->cliente;
     }
 
     /**
-     * @param string $clienteTipo
+     * @param Client|null $cliente
      *
      * @return SummaryDetail
      */
-    public function setClienteTipo(?string $clienteTipo): SummaryDetail
+    public function setCliente(?Client $cliente): SummaryDetail
     {
-        $this->clienteTipo = $clienteTipo;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getClienteNro(): ?string
-    {
-        return $this->clienteNro;
-    }
-
-    /**
-     * @param string $clienteNro
-     *
-     * @return SummaryDetail
-     */
-    public function setClienteNro(?string $clienteNro): SummaryDetail
-    {
-        $this->clienteNro = $clienteNro;
-
-        return $this;
-    }
-
-    /**
-     * @return string|null
-     */
-    public function getClienteNombre(): ?string
-    {
-        return $this->clienteNombre;
-    }
-
-    /**
-     * @param string|null $clienteNombre
-     *
-     * @return SummaryDetail
-     */
-    public function setClienteNombre(?string $clienteNombre): SummaryDetail
-    {
-        $this->clienteNombre = $clienteNombre;
+        $this->cliente = $cliente;
 
         return $this;
     }
@@ -247,19 +187,19 @@ class SummaryDetail
     /**
      * @return Document
      */
-    public function getDocReferencia(): ?Document
+    public function getDocAfectado(): ?Document
     {
-        return $this->docReferencia;
+        return $this->docAfectado;
     }
 
     /**
-     * @param Document $docReferencia
+     * @param Document $docAfectado
      *
      * @return SummaryDetail
      */
-    public function setDocReferencia(?Document $docReferencia): SummaryDetail
+    public function setDocAfectado(?Document $docAfectado): SummaryDetail
     {
-        $this->docReferencia = $docReferencia;
+        $this->docAfectado = $docAfectado;
 
         return $this;
     }
@@ -307,19 +247,19 @@ class SummaryDetail
     /**
      * @return string
      */
-    public function getEstado(): ?string
+    public function getOperacion(): ?string
     {
-        return $this->estado;
+        return $this->operacion;
     }
 
     /**
-     * @param string $estado
+     * @param string $operacion
      *
      * @return SummaryDetail
      */
-    public function setEstado(?string $estado): SummaryDetail
+    public function setOperacion(?string $operacion): SummaryDetail
     {
-        $this->estado = $estado;
+        $this->operacion = $operacion;
 
         return $this;
     }
@@ -367,19 +307,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoOperGravadas(): ?float
+    public function getTotalGravadas(): ?float
     {
-        return $this->mtoOperGravadas;
+        return $this->totalGravadas;
     }
 
     /**
-     * @param float $mtoOperGravadas
+     * @param float $totalGravadas
      *
      * @return SummaryDetail
      */
-    public function setMtoOperGravadas(?float $mtoOperGravadas): SummaryDetail
+    public function setTotalGravadas(?float $totalGravadas): SummaryDetail
     {
-        $this->mtoOperGravadas = $mtoOperGravadas;
+        $this->totalGravadas = $totalGravadas;
 
         return $this;
     }
@@ -387,19 +327,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoOperInafectas(): ?float
+    public function getTotalInafectas(): ?float
     {
-        return $this->mtoOperInafectas;
+        return $this->totalInafectas;
     }
 
     /**
-     * @param float $mtoOperInafectas
+     * @param float $totalInafectas
      *
      * @return SummaryDetail
      */
-    public function setMtoOperInafectas(?float $mtoOperInafectas): SummaryDetail
+    public function setTotalInafectas(?float $totalInafectas): SummaryDetail
     {
-        $this->mtoOperInafectas = $mtoOperInafectas;
+        $this->totalInafectas = $totalInafectas;
 
         return $this;
     }
@@ -407,19 +347,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoOperExoneradas(): ?float
+    public function getTotalExoneradas(): ?float
     {
-        return $this->mtoOperExoneradas;
+        return $this->totalExoneradas;
     }
 
     /**
-     * @param float $mtoOperExoneradas
+     * @param float $totalExoneradas
      *
      * @return SummaryDetail
      */
-    public function setMtoOperExoneradas(?float $mtoOperExoneradas): SummaryDetail
+    public function setTotalExoneradas(?float $totalExoneradas): SummaryDetail
     {
-        $this->mtoOperExoneradas = $mtoOperExoneradas;
+        $this->totalExoneradas = $totalExoneradas;
 
         return $this;
     }
@@ -427,51 +367,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoOperExportacion(): ?float
+    public function getTotalExportacion(): ?float
     {
-        return $this->mtoOperExportacion;
+        return $this->totalExportacion;
     }
 
     /**
-     * @param float $mtoOperExportacion
+     * @param float $totalExportacion
      *
      * @return SummaryDetail
      */
-    public function setMtoOperExportacion(?float $mtoOperExportacion): SummaryDetail
+    public function setTotalExportacion(?float $totalExportacion): SummaryDetail
     {
-        $this->mtoOperExportacion = $mtoOperExportacion;
-
-        return $this;
-    }
-
-    /**
-     * Operaciones gratuitas consolidadas (catálogo 11: 05).
-     *
-     * @deprecated El código 05 "Gratuitas" del catálogo 11 deja de ser válido a partir del
-     *             2027-01-01 (hoja «Control de Cambios» de las reglas de validación SUNAT
-     *             26.08.2026). Usar setGratuitas() con SummaryGratuitas (códigos 06, 07, 08 y 09).
-     *
-     * @return float
-     */
-    public function getMtoOperGratuitas(): ?float
-    {
-        return $this->mtoOperGratuitas;
-    }
-
-    /**
-     * Operaciones gratuitas consolidadas (catálogo 11: 05).
-     *
-     * @deprecated El código 05 "Gratuitas" del catálogo 11 deja de ser válido a partir del
-     *             2027-01-01 (hoja «Control de Cambios» de las reglas de validación SUNAT
-     *             26.08.2026). Usar setGratuitas() con SummaryGratuitas (códigos 06, 07, 08 y 09).
-     *
-     * @param float $mtoOperGratuitas
-     *
-     * @return SummaryDetail
-     */
-    public function setMtoOperGratuitas(?float $mtoOperGratuitas): SummaryDetail
-    {
-        $this->mtoOperGratuitas = $mtoOperGratuitas;
+        $this->totalExportacion = $totalExportacion;
 
         return $this;
     }
@@ -479,19 +387,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoOtrosCargos(): ?float
+    public function getOtrosCargos(): ?float
     {
-        return $this->mtoOtrosCargos;
+        return $this->otrosCargos;
     }
 
     /**
-     * @param float $mtoOtrosCargos
+     * @param float $otrosCargos
      *
      * @return SummaryDetail
      */
-    public function setMtoOtrosCargos(?float $mtoOtrosCargos): SummaryDetail
+    public function setOtrosCargos(?float $otrosCargos): SummaryDetail
     {
-        $this->mtoOtrosCargos = $mtoOtrosCargos;
+        $this->otrosCargos = $otrosCargos;
 
         return $this;
     }
@@ -499,19 +407,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoIGV(): ?float
+    public function getIgv(): ?float
     {
-        return $this->mtoIGV;
+        return $this->igv;
     }
 
     /**
-     * @param float $mtoIGV
+     * @param float $igv
      *
      * @return SummaryDetail
      */
-    public function setMtoIGV(?float $mtoIGV): SummaryDetail
+    public function setIgv(?float $igv): SummaryDetail
     {
-        $this->mtoIGV = $mtoIGV;
+        $this->igv = $igv;
 
         return $this;
     }
@@ -519,19 +427,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoIvap(): ?float
+    public function getIvap(): ?float
     {
-        return $this->mtoIvap;
+        return $this->ivap;
     }
 
     /**
-     * @param float $mtoIvap
+     * @param float $ivap
      *
      * @return SummaryDetail
      */
-    public function setMtoIvap(?float $mtoIvap): SummaryDetail
+    public function setIvap(?float $ivap): SummaryDetail
     {
-        $this->mtoIvap = $mtoIvap;
+        $this->ivap = $ivap;
 
         return $this;
     }
@@ -539,19 +447,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoISC(): ?float
+    public function getIsc(): ?float
     {
-        return $this->mtoISC;
+        return $this->isc;
     }
 
     /**
-     * @param float $mtoISC
+     * @param float $isc
      *
      * @return SummaryDetail
      */
-    public function setMtoISC(?float $mtoISC): SummaryDetail
+    public function setIsc(?float $isc): SummaryDetail
     {
-        $this->mtoISC = $mtoISC;
+        $this->isc = $isc;
 
         return $this;
     }
@@ -559,19 +467,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoOtrosTributos(): ?float
+    public function getOtrosTributos(): ?float
     {
-        return $this->mtoOtrosTributos;
+        return $this->otrosTributos;
     }
 
     /**
-     * @param float $mtoOtrosTributos
+     * @param float $otrosTributos
      *
      * @return SummaryDetail
      */
-    public function setMtoOtrosTributos(?float $mtoOtrosTributos): SummaryDetail
+    public function setOtrosTributos(?float $otrosTributos): SummaryDetail
     {
-        $this->mtoOtrosTributos = $mtoOtrosTributos;
+        $this->otrosTributos = $otrosTributos;
 
         return $this;
     }
@@ -579,19 +487,19 @@ class SummaryDetail
     /**
      * @return float
      */
-    public function getMtoIcbper(): ?float
+    public function getIcbper(): ?float
     {
-        return $this->mtoIcbper;
+        return $this->icbper;
     }
 
     /**
-     * @param float $mtoIcbper
+     * @param float $icbper
      *
      * @return SummaryDetail
      */
-    public function setMtoIcbper(?float $mtoIcbper): SummaryDetail
+    public function setIcbper(?float $icbper): SummaryDetail
     {
-        $this->mtoIcbper = $mtoIcbper;
+        $this->icbper = $icbper;
 
         return $this;
     }

@@ -8,7 +8,7 @@
 
 declare(strict_types=1);
 
-namespace Greenter\Validator;
+namespace Greenter\Core\Validator;
 
 use Greenter\Model\DocumentInterface;
 

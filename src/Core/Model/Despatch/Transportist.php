@@ -18,46 +18,27 @@ class Transportist
     /**
      * @var string
      */
-    private $tipoDoc;
+    private ?string $tipoDoc = null;
     /**
      * @var string
      */
-    private $numDoc;
+    private ?string $numDoc = null;
     /**
      * @var string
      */
-    private $rznSocial;
+    private ?string $razonSocial = null;
     /**
      * Autorización especial del transportista (campo 45).
      *
      * @var Autorizacion|null
      */
-    private $autorizacion;
+    private ?Autorizacion $autorizacion = null;
     /**
      * Número de Registro MTC.
      *
      * @var string
      */
-    private $nroMtc;
-    /**
-     * (Transporte Privado).
-     *
-     * @var string
-     */
-    private $placa;
-    /**
-     * (Transporte Privado).
-     *
-     * @var string
-     */
-    private $choferTipoDoc;
-    /**
-     * (Transporte Privado).
-     *
-     * @var string
-     */
-    private $choferDoc;
-
+    private ?string $registroMtc = null;
     /**
      * @return string
      */
@@ -101,19 +82,19 @@ class Transportist
     /**
      * @return string
      */
-    public function getRznSocial(): ?string
+    public function getRazonSocial(): ?string
     {
-        return $this->rznSocial;
+        return $this->razonSocial;
     }
 
     /**
-     * @param string $rznSocial
+     * @param string $razonSocial
      *
      * @return Transportist
      */
-    public function setRznSocial(?string $rznSocial): Transportist
+    public function setRazonSocial(?string $razonSocial): Transportist
     {
-        $this->rznSocial = $rznSocial;
+        $this->razonSocial = $razonSocial;
 
         return $this;
     }
@@ -121,84 +102,18 @@ class Transportist
     /**
      * @return string
      */
-    public function getNroMtc(): ?string
+    public function getRegistroMtc(): ?string
     {
-        return $this->nroMtc;
+        return $this->registroMtc;
     }
 
     /**
-     * @param string|null $nroMtc
+     * @param string|null $registroMtc
      * @return Transportist
      */
-    public function setNroMtc(?string $nroMtc): Transportist
+    public function setRegistroMtc(?string $registroMtc): Transportist
     {
-        $this->nroMtc = $nroMtc;
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getPlaca(): ?string
-    {
-        return $this->placa;
-    }
-
-    /**
-     * @deprecated use shipment.vehicles
-     *
-     * @param string $placa
-     *
-     * @return Transportist
-     */
-    public function setPlaca(?string $placa): Transportist
-    {
-        $this->placa = $placa;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getChoferTipoDoc(): ?string
-    {
-        return $this->choferTipoDoc;
-    }
-
-    /**
-     * @deprecated use shipment.drivers
-     *
-     * @param string $choferTipoDoc
-     *
-     * @return Transportist
-     */
-    public function setChoferTipoDoc(?string $choferTipoDoc): Transportist
-    {
-        $this->choferTipoDoc = $choferTipoDoc;
-
-        return $this;
-    }
-
-    /**
-     * @return string
-     */
-    public function getChoferDoc(): ?string
-    {
-        return $this->choferDoc;
-    }
-
-    /**
-     * @deprecated use shipment.drivers
-     *
-     * @param string $choferDoc
-     *
-     * @return Transportist
-     */
-    public function setChoferDoc(?string $choferDoc): Transportist
-    {
-        $this->choferDoc = $choferDoc;
-
+        $this->registroMtc = $registroMtc;
         return $this;
     }
 
